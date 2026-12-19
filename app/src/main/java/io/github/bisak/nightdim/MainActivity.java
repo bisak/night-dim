@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
     private Phase phase = Phase.INTRO;
     private boolean editing;
     private boolean locating;
+    private boolean rendering;
     private int pending;
     private int placeError;
 
@@ -85,11 +86,14 @@ public class MainActivity extends Activity {
         click(R.id.permission_copy, this::copyCommand);
         click(R.id.test_primary, v -> onTestPrimary());
         click(R.id.test_secondary, v -> onTestSecondary());
-        click(R.id.dim, v -> Dim.set(this, ((Switch) v).isChecked(), TOGGLE_FADE_MS, null));
+        this.<Switch>findViewById(R.id.dim).setOnCheckedChangeListener((v, checked) -> {
+            if (!rendering) Dim.set(this, checked, TOGGLE_FADE_MS, null);
+        });
         click(R.id.battery_allow, v -> requestBatteryExemption());
         click(R.id.tile_add, v -> requestTile());
-        click(R.id.auto, v -> {
-            prefs.edit().putBoolean(Prefs.AUTO, ((Switch) v).isChecked()).commit();
+        this.<Switch>findViewById(R.id.auto).setOnCheckedChangeListener((v, checked) -> {
+            if (rendering) return;
+            prefs.edit().putBoolean(Prefs.AUTO, checked).commit();
             reschedule();
         });
         click(R.id.place_locate, v -> locate());
@@ -227,7 +231,7 @@ public class MainActivity extends Activity {
         float lat = prefs.getFloat(Prefs.LAT, 0);
         float lon = prefs.getFloat(Prefs.LON, 0);
 
-        this.<Switch>findViewById(R.id.dim).setChecked(on);
+        check(R.id.dim, on);
         findViewById(R.id.hero).setActivated(on);
         text(R.id.status, status(on, auto, hasPlace));
 
@@ -242,7 +246,7 @@ public class MainActivity extends Activity {
         this.<SeekBar>findViewById(R.id.level).setProgress(level);
         text(R.id.level_value, getString(R.string.level_value, level));
 
-        this.<Switch>findViewById(R.id.auto).setChecked(auto);
+        check(R.id.auto, auto);
         show(R.id.schedule_details, auto);
         text(R.id.place_value, hasPlace
                 ? getString(R.string.place_value, Math.abs(lat), getString(lat < 0 ? R.string.south : R.string.north),
@@ -415,6 +419,12 @@ public class MainActivity extends Activity {
 
     private void show(int id, boolean visible) {
         findViewById(id).setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+    private void check(int id, boolean checked) {
+        rendering = true;
+        this.<Switch>findViewById(id).setChecked(checked);
+        rendering = false;
     }
 
     private void text(int id, CharSequence value) {

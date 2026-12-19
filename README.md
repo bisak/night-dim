@@ -71,7 +71,7 @@ If you try another phone, please [open a device report](https://github.com/bisak
    adb shell pm grant io.github.bisak.nightdim android.permission.WRITE_SECURE_SETTINGS
    ```
 
-4. Open Night Dim. Tap **Darken for 5 seconds** and confirm that the screen got darker. The app does not change the screen on a schedule until you confirm this test.
+4. Open Night Dim. Tap **Darken for 5 seconds**, then confirm that the screen got darker and stayed readable. The app does not change the screen until you confirm this test.
 5. Tap **Use my location**, or enter your coordinates. The app needs them to calculate sunset and sunrise.
 6. Tap **Allow** in the "Keep the schedule on time" notice. Without it, Android can delay the change while the phone sleeps.
 7. Add the **Extra dim** tile to Quick Settings if you want a switch outside the app.

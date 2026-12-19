@@ -21,16 +21,16 @@
     <string name="permission_link">Open the setup guide</string>
 
     <string name="test_title">Check that it works</string>
-    <string name="test_body">Night Dim will darken the screen for 5 seconds and then switch back.</string>
+    <string name="test_body">Night Dim will darken the screen for 5 seconds and then switch back. You should still be able to read it.</string>
     <string name="test_run">Darken for 5 seconds</string>
     <string name="test_running_title">The screen should be darker now</string>
-    <string name="test_running_body">It switches back in a moment.</string>
-    <string name="test_ask_title">Did the screen get darker?</string>
-    <string name="test_ask_body">The test is over and the screen is back to normal.</string>
-    <string name="test_yes">Yes, it did</string>
+    <string name="test_running_body">You should still be able to read this. It switches back in a moment.</string>
+    <string name="test_ask_title">Did it work?</string>
+    <string name="test_ask_body">The screen should have been darker for 5 seconds, and you should still have been able to read it. It is back to normal now.</string>
+    <string name="test_yes">Yes, darker and readable</string>
     <string name="test_no">No</string>
     <string name="test_failed_title">Extra dim did not work</string>
-    <string name="test_failed_body">This phone reports Extra dim, but the screen did not change. Night Dim stays off.</string>
+    <string name="test_failed_body">This phone reports Extra dim, but it did not darken the screen correctly. Night Dim stays off.</string>
     <string name="test_again">Try again</string>
     <string name="test_help">Get help</string>
 
