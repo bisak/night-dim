@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 final class Schedule {
@@ -20,7 +21,7 @@ final class Schedule {
     private Schedule() {}
 
     static boolean active(Context c) {
-        return Dim.ready(c) && Prefs.auto(c) && Prefs.hasPlace(c);
+        return Dim.ready(c) && Prefs.auto(c) && (Prefs.hasPlace(c) || !Prefs.needsPlace(c));
     }
 
     static void reset(Context c) {
@@ -59,8 +60,7 @@ final class Schedule {
     }
 
     private static List<Timeline.Event> events(Context c) {
-        SharedPreferences p = Prefs.of(c);
-        return Timeline.around(LocalDate.now(), p.getFloat(Prefs.LAT, 0), p.getFloat(Prefs.LON, 0),
-                p.getInt(Prefs.SUNRISE_OFFSET, 0) * 60000L, p.getInt(Prefs.SUNSET_OFFSET, 0) * 60000L);
+        return Timeline.around(LocalDate.now(), ZoneId.systemDefault(), Prefs.place(c),
+                Prefs.offRule(c), Prefs.onRule(c));
     }
 }
