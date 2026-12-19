@@ -143,6 +143,7 @@ adb shell settings put secure reduce_bright_colors_activated 0
 - The lowest light level is set by the phone. Night Dim cannot go below the phone's own limit for Extra dim.
 - Extra dim lowers the light of every colour. It is not a blue light filter. You can use the phone's night light with it.
 - Phone makers change Android. A phone can pass the check and still behave differently. The first-run test exists for that reason.
+- Android does not let an app read the Extra dim settings. If you also switch Extra dim from the phone's own settings, Night Dim does not see that change, and its switch can need one extra tap.
 
 ## Build
 
