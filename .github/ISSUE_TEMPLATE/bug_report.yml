@@ -1,0 +1,32 @@
+name: Bug report
+description: Something works wrong on a phone where Night Dim is set up.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and system
+      placeholder: OnePlus 13, OxygenOS 17 (Android 17)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Night Dim version
+      description: Shown at the bottom of the app.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Optional. Output of `adb logcat -d -s NightDim AndroidRuntime`.
+      render: text

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup help
+    url: https://github.com/bisak/night-dim#troubleshooting
+    about: Read this first if the permission command or the first-run test fails.

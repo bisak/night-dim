@@ -1,0 +1,47 @@
+name: Device report
+description: Tell us how Night Dim behaves on your phone.
+title: "Device report: "
+labels: [device report]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Phone
+      description: Maker and model.
+      placeholder: Pixel 8
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Android version and the maker's system version.
+      placeholder: Android 16, One UI 8
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - It works
+        - The app says the phone has no Extra dim
+        - The permission command fails
+        - The first-run test does not darken the screen
+        - The schedule is late or does not run
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Night Dim version
+      description: Shown at the bottom of the app.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you did and what you saw. Add the error text if a command failed.
