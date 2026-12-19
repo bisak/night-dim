@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Text.Headline"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:accessibilityHeading="true"
+            android:text="@string/app_name" />
+
+        <LinearLayout
+            android:id="@+id/refused"
+            style="@style/Card.Error"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Text.OnError.Title"
+                android:text="@string/refused_title" />
+
+            <TextView
+                style="@style/Text.OnError"
+                android:layout_marginTop="4dp"
+                android:text="@string/refused_body" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/state_unsupported"
+            style="@style/Card"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Text.Title"
+                android:accessibilityHeading="true"
+                android:text="@string/unsupported_title" />
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_marginTop="8dp"
+                android:text="@string/unsupported_body" />
+
+            <Button
+                android:id="@+id/unsupported_link"
+                style="@style/Button.Tonal"
+                android:layout_marginTop="20dp"
+                android:text="@string/unsupported_link" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/state_permission"
+            style="@style/Card"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Text.Title"
+                android:accessibilityHeading="true"
+                android:text="@string/permission_title" />
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_marginTop="8dp"
+                android:text="@string/permission_body" />
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_marginTop="16dp"
+                android:text="@string/permission_steps" />
+
+            <TextView
+                android:id="@+id/command"
+                style="@style/Text"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_code"
+                android:fontFamily="monospace"
+                android:breakStrategy="simple"
+                android:hyphenationFrequency="none"
+                android:lineSpacingExtra="4sp"
+                android:padding="12dp"
+                android:text="@string/grant_command"
+                android:textIsSelectable="true"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/permission_copy"
+                style="@style/Button"
+                android:layout_marginTop="12dp"
+                android:text="@string/permission_copy" />
+
+            <Button
+                android:id="@+id/permission_link"
+                style="@style/Button.Text"
+                android:layout_marginStart="-12dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/permission_link" />
+
+            <TextView
+                style="@style/Text.Support"
+                android:layout_marginTop="16dp"
+                android:text="@string/permission_wait" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/state_test"
+            style="@style/Card"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/test_title"
+                style="@style/Text.Title"
+                android:accessibilityHeading="true"
+                android:accessibilityLiveRegion="polite" />
+
+            <TextView
+                android:id="@+id/test_body"
+                style="@style/Text.Body"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/test_primary"
+                    style="@style/Button" />
+
+                <Button
+                    android:id="@+id/test_secondary"
+                    style="@style/Button.Text"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ready"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/hero"
+                style="@style/Card"
+                android:background="@drawable/bg_hero"
+                android:paddingTop="8dp"
+                android:paddingBottom="20dp">
+
+                <Switch
+                    android:id="@+id/dim"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:text="@string/tile_label"
+                    android:textColor="@color/hero_text"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/status"
+                    style="@style/Text.Body"
+                    android:textColor="@color/hero_text" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/notice_battery"
+                style="@style/Card.Notice"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Text.OnNotice.Title"
+                    android:text="@string/battery_title" />
+
+                <TextView
+                    style="@style/Text.OnNotice"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/battery_body" />
+
+                <Button
+                    android:id="@+id/battery_allow"
+                    style="@style/Button"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/battery_allow" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/notice_tile"
+                style="@style/Card.Notice"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Text.OnNotice.Title"
+                    android:text="@string/tile_title" />
+
+                <TextView
+                    android:id="@+id/tile_body"
+                    style="@style/Text.OnNotice"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/tile_body" />
+
+                <Button
+                    android:id="@+id/tile_add"
+                    style="@style/Button"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/tile_add" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:paddingBottom="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Text.Label"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:labelFor="@+id/level"
+                        android:text="@string/level_title" />
+
+                    <TextView
+                        android:id="@+id/level_value"
+                        style="@style/Text.Support"
+                        android:layout_width="wrap_content" />
+                </LinearLayout>
+
+                <SeekBar
+                    android:id="@id/level"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-12dp"
+                    android:layout_marginEnd="-12dp"
+                    android:max="100"
+                    android:minHeight="48dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:paddingTop="4dp">
+
+                <Switch
+                    android:id="@+id/auto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:minHeight="56dp"
+                    android:text="@string/auto_title"
+                    android:textColor="@color/on_surface"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:id="@+id/schedule_details"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Label"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/place_title" />
+
+                    <TextView
+                        android:id="@+id/place_value"
+                        style="@style/Text.Support"
+                        android:layout_marginTop="2dp" />
+
+                    <LinearLayout
+                        android:id="@+id/place_form"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <EditText
+                            android:id="@+id/latitude"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/place_latitude"
+                            android:importantForAutofill="no"
+                            android:inputType="numberDecimal|numberSigned"
+                            android:selectAllOnFocus="true"
+                            android:minHeight="48dp"
+                            android:textSize="16sp" />
+
+                        <EditText
+                            android:id="@+id/longitude"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:hint="@string/place_longitude"
+                            android:imeOptions="actionDone"
+                            android:importantForAutofill="no"
+                            android:inputType="numberDecimal|numberSigned"
+                            android:selectAllOnFocus="true"
+                            android:minHeight="48dp"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/place_error"
+                        style="@style/Text.Support"
+                        android:layout_marginTop="8dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/error"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/place_locate"
+                        style="@style/Button.Tonal"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/place_locate" />
+
+                    <Button
+                        android:id="@+id/place_edit"
+                        style="@style/Button.Text"
+                        android:layout_marginStart="-12dp"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/place_edit" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Text.Label"
+                                android:text="@string/on_title" />
+
+                            <TextView
+                                android:id="@+id/on_value"
+                                style="@style/Text.Support"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/on_earlier"
+                            style="@style/Button.Icon"
+                            android:layout_marginStart="12dp"
+                            android:contentDescription="@string/earlier_on"
+                            android:src="@drawable/ic_minus" />
+
+                        <ImageButton
+                            android:id="@+id/on_later"
+                            style="@style/Button.Icon"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="@string/later_on"
+                            android:src="@drawable/ic_plus" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Text.Label"
+                                android:text="@string/off_title" />
+
+                            <TextView
+                                android:id="@+id/off_value"
+                                style="@style/Text.Support"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/off_earlier"
+                            style="@style/Button.Icon"
+                            android:layout_marginStart="12dp"
+                            android:contentDescription="@string/earlier_off"
+                            android:src="@drawable/ic_minus" />
+
+                        <ImageButton
+                            android:id="@+id/off_later"
+                            style="@style/Button.Icon"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="@string/later_off"
+                            android:src="@drawable/ic_plus" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Support"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="4dp"
+                android:text="@string/about" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/about_link"
+                style="@style/Button.Text"
+                android:layout_marginStart="-8dp"
+                android:text="@string/about_link" />
+
+            <TextView
+                android:id="@+id/version"
+                style="@style/Text.Support"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:layout_marginEnd="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

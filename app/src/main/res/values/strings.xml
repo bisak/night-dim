@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Night Dim</string>
+    <string name="tile_label">Extra dim</string>
+    <string name="url_home" translatable="false">https://github.com/bisak/night-dim#readme</string>
+    <string name="url_setup" translatable="false">https://github.com/bisak/night-dim#set-up</string>
+    <string name="url_phones" translatable="false">https://github.com/bisak/night-dim#which-phones-work</string>
+    <string name="url_help" translatable="false">https://github.com/bisak/night-dim#troubleshooting</string>
+    <string name="grant_command" translatable="false">adb shell pm grant io.github.bisak.nightdim android.permission.WRITE_SECURE_SETTINGS</string>
+
+    <string name="unsupported_title">This phone has no Extra dim</string>
+    <string name="unsupported_body">Night Dim switches on Extra dim, a dimmer that is built into Android. The maker of this phone left it out, so Night Dim cannot make the screen darker here.</string>
+    <string name="unsupported_link">See which phones work</string>
+
+    <string name="permission_title">Grant permission from a computer</string>
+    <string name="permission_body">Android protects the Extra dim setting. To let Night Dim change it, run one command over USB. You do this once.</string>
+    <string name="permission_steps">1. Turn on USB debugging in Developer options.\n2. Connect the phone to a computer that has adb.\n3. Run this command:</string>
+    <string name="permission_copy">Copy command</string>
+    <string name="permission_copied">Copied</string>
+    <string name="permission_wait">This screen changes as soon as the permission is granted.</string>
+    <string name="permission_link">Open the setup guide</string>
+
+    <string name="test_title">Check that it works</string>
+    <string name="test_body">Night Dim will darken the screen for 5 seconds and then switch back.</string>
+    <string name="test_run">Darken for 5 seconds</string>
+    <string name="test_running_title">The screen should be darker now</string>
+    <string name="test_running_body">It switches back in a moment.</string>
+    <string name="test_ask_title">Did the screen get darker?</string>
+    <string name="test_ask_body">The test is over and the screen is back to normal.</string>
+    <string name="test_yes">Yes, it did</string>
+    <string name="test_no">No</string>
+    <string name="test_failed_title">Extra dim did not work</string>
+    <string name="test_failed_body">This phone reports Extra dim, but the screen did not change. Night Dim stays off.</string>
+    <string name="test_again">Try again</string>
+    <string name="test_help">Get help</string>
+
+    <string name="refused_title">The phone refused the change</string>
+    <string name="refused_body">Android did not let Night Dim change Extra dim. Run the permission command again, then use the switch.</string>
+
+    <string name="status_on_until">On until %1$s</string>
+    <string name="status_off_until">Off until %1$s</string>
+    <string name="status_manual">No schedule. It stays as you set it.</string>
+    <string name="status_no_place">Set a location to use the schedule.</string>
+    <string name="status_no_sun">The sun does not rise or set at this location now.</string>
+
+    <string name="battery_title">Keep the schedule on time</string>
+    <string name="battery_body">While the phone sleeps, Android can delay the change at sunset and sunrise. Let Night Dim run without battery limits to prevent that.</string>
+    <string name="battery_allow">Allow</string>
+
+    <string name="tile_title">Add a Quick Settings tile</string>
+    <string name="tile_body">Switch Extra dim from the notification shade without opening the app.</string>
+    <string name="tile_body_manual">Edit your Quick Settings and drag in the Extra dim tile. Then you can switch it without opening the app.</string>
+    <string name="tile_add">Add tile</string>
+
+    <string name="level_title">Strength</string>
+    <string name="level_value">%1$d%%</string>
+
+    <string name="auto_title">Turn on at sunset, off at sunrise</string>
+    <string name="place_title">Location</string>
+    <string name="place_none">Not set</string>
+    <string name="place_value">%1$.2f° %2$s, %3$.2f° %4$s</string>
+    <string name="north">N</string>
+    <string name="south">S</string>
+    <string name="east">E</string>
+    <string name="west">W</string>
+    <string name="place_locate">Use my location</string>
+    <string name="place_locating">Finding location…</string>
+    <string name="place_edit">Enter coordinates</string>
+    <string name="place_latitude">Latitude</string>
+    <string name="place_longitude">Longitude</string>
+    <string name="place_save">Save</string>
+    <string name="place_error_range">Enter a latitude from -90 to 90 and a longitude from -180 to 180.</string>
+    <string name="place_error_denied">Night Dim has no location permission. Enter the coordinates instead.</string>
+    <string name="place_error_off">Location is off on this phone. Turn it on, or enter the coordinates.</string>
+    <string name="place_error_none">The phone did not return a location. Enter the coordinates instead.</string>
+
+    <string name="on_title">Turns on</string>
+    <string name="off_title">Turns off</string>
+    <string name="at_sunset">at sunset</string>
+    <string name="before_sunset">%1$d min before sunset</string>
+    <string name="after_sunset">%1$d min after sunset</string>
+    <string name="at_sunrise">at sunrise</string>
+    <string name="before_sunrise">%1$d min before sunrise</string>
+    <string name="after_sunrise">%1$d min after sunrise</string>
+    <string name="time_and_offset">%1$s · %2$s</string>
+    <string name="earlier_on">Turn on earlier</string>
+    <string name="later_on">Turn on later</string>
+    <string name="earlier_off">Turn off earlier</string>
+    <string name="later_off">Turn off later</string>
+
+    <string name="about">Extra dim covers the whole screen, including the status bar and full-screen video. Screenshots stay at normal brightness.</string>
+    <string name="about_link">Source code and help</string>
+    <string name="version">Version %1$s</string>
+</resources>
