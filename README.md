@@ -5,7 +5,7 @@
 [![Android 12+](https://img.shields.io/badge/Android-12%2B-3ddc84)](#which-phones-work)
 [![License: MIT](https://img.shields.io/github/license/bisak/night-dim)](LICENSE)
 
-Night Dim makes an Android screen darker than its lowest brightness setting. It turns the dimming on at sunset and off at sunrise. It needs no root and no accessibility service.
+Night Dim makes an Android screen darker than its lowest brightness setting. It turns the dimming on and off on a schedule: at sunset and sunrise, or at fixed times that you choose. It needs no root and no accessibility service.
 
 <p>
   <img src="docs/screenshots/main-dark.png" width="240" alt="Main screen in the dark theme: Extra dim is on until sunrise">
@@ -29,10 +29,10 @@ Night Dim does not draw anything. It switches on **Extra dim**, a dimmer that An
 Extra dim is stored in three Android settings (`reduce_bright_colors_activated`, `reduce_bright_colors_level` and `reduce_bright_colors_persist_across_reboots`). Night Dim writes these settings:
 
 - when you use the switch in the app or the Quick Settings tile,
-- at sunset and at sunrise, which the app calculates on the phone from your coordinates,
+- at the scheduled times: sunset and sunrise, which the app calculates on the phone from your coordinates, or fixed clock times,
 - after a restart, a time change or a time zone change, so that the state matches the schedule.
 
-The change fades in over a few seconds. If you switch Extra dim by hand, your choice stays until the next sunset or sunrise.
+The change fades in over a few seconds. If you switch Extra dim by hand, your choice stays until the next scheduled change.
 
 Android protects these settings with the `WRITE_SECURE_SETTINGS` permission. An app cannot ask for this permission on the phone. You grant it once from a computer with [adb](https://developer.android.com/tools/adb).
 
@@ -72,7 +72,7 @@ If you try another phone, please [open a device report](https://github.com/bisak
    ```
 
 4. Open Night Dim. Tap **Darken for 5 seconds**, then confirm that the screen got darker and stayed readable. The app does not change the screen until you confirm this test.
-5. Tap **Use my location**, or enter your coordinates. The app needs them to calculate sunset and sunrise.
+5. Tap **Use my location**, or enter your coordinates. The app needs them to calculate sunset and sunrise. If you use fixed times for both changes, you can skip this step.
 6. Tap **Allow** in the "Keep the schedule on time" notice. Without it, Android can delay the change while the phone sleeps.
 7. Add the **Extra dim** tile to Quick Settings if you want a switch outside the app.
 
@@ -82,7 +82,13 @@ The permission stays until you uninstall the app. You can turn USB debugging off
 
 - **Extra dim** switches the dimming now. The line below it shows when the schedule changes it next.
 - **Strength** sets how dark the screen gets.
-- **Turn on at sunset, off at sunrise** is the schedule. Use the minus and plus buttons to move each time by 5 minutes, up to 2 hours before or after.
+- **Schedule** turns the automatic changes on or off.
+- **Turns on** and **Turns off** each open three choices:
+  - at sunset (or sunrise),
+  - up to 3 hours before or after it,
+  - at a fixed time every day.
+
+  You can mix them, for example on at sunset and off at 07:00.
 - The Quick Settings tile does the same as the main switch. Long-press it to open the app.
 
 ### Configure with adb
@@ -94,7 +100,7 @@ adb shell am broadcast -n io.github.bisak.nightdim/.EventReceiver \
   --ef lat 51.51 --ef lon -0.13 \
   --ei level 80 \
   --ei sunset_offset_min -30 \
-  --ei sunrise_offset_min 15 \
+  --es off_time 07:00 \
   --ez auto true
 ```
 
@@ -102,8 +108,9 @@ adb shell am broadcast -n io.github.bisak.nightdim/.EventReceiver \
 | --- | --- | --- |
 | `lat`, `lon` | Coordinates in degrees. Send both together. | -90 to 90, -180 to 180 |
 | `level` | Strength | 0 to 100 |
-| `sunset_offset_min` | Minutes after sunset to turn on. Negative means before. | -120 to 120 |
-| `sunrise_offset_min` | Minutes after sunrise to turn off. Negative means before. | -120 to 120 |
+| `sunset_offset_min` | Minutes after sunset to turn on. Negative means before. | -180 to 180 |
+| `sunrise_offset_min` | Minutes after sunrise to turn off. Negative means before. | -180 to 180 |
+| `on_time`, `off_time` | Fixed time to turn on or off, sent with `--es`. `sun` goes back to sunset or sunrise. | `00:00` to `23:59`, or `sun` |
 | `auto` | Schedule on or off | `true` or `false` |
 
 ## Permissions
@@ -112,7 +119,7 @@ adb shell am broadcast -n io.github.bisak.nightdim/.EventReceiver \
 | --- | --- |
 | `WRITE_SECURE_SETTINGS` | To switch Extra dim. Granted with adb. |
 | `RECEIVE_BOOT_COMPLETED` | To restore the schedule after a restart. |
-| `USE_EXACT_ALARM` | To schedule the change at sunset and sunrise. |
+| `USE_EXACT_ALARM` | To schedule the changes at their exact times. |
 | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | To ask you for the battery exemption that keeps the schedule on time. |
 | `ACCESS_COARSE_LOCATION` | Only for **Use my location**. Android asks you when you tap the button. |
 

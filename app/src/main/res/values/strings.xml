@@ -40,11 +40,11 @@
     <string name="status_on_until">On until %1$s</string>
     <string name="status_off_until">Off until %1$s</string>
     <string name="status_manual">No schedule. It stays as you set it.</string>
-    <string name="status_no_place">Set a location to use the schedule.</string>
+    <string name="status_no_place">Set a location, or use fixed times.</string>
     <string name="status_no_sun">The sun does not rise or set at this location now.</string>
 
     <string name="battery_title">Keep the schedule on time</string>
-    <string name="battery_body">While the phone sleeps, Android can delay the change at sunset and sunrise. Let Night Dim run without battery limits to prevent that.</string>
+    <string name="battery_body">While the phone sleeps, Android can delay a scheduled change. Let Night Dim run without battery limits to prevent that.</string>
     <string name="battery_allow">Allow</string>
 
     <string name="tile_title">Add a Quick Settings tile</string>
@@ -55,7 +55,7 @@
     <string name="level_title">Strength</string>
     <string name="level_value">%1$d%%</string>
 
-    <string name="auto_title">Turn on at sunset, off at sunrise</string>
+    <string name="auto_title">Schedule</string>
     <string name="place_title">Location</string>
     <string name="place_none">Not set</string>
     <string name="place_value">%1$.2f° %2$s, %3$.2f° %4$s</string>
@@ -83,10 +83,14 @@
     <string name="before_sunrise">%1$d min before sunrise</string>
     <string name="after_sunrise">%1$d min after sunrise</string>
     <string name="time_and_offset">%1$s · %2$s</string>
-    <string name="earlier_on">Turn on earlier</string>
-    <string name="later_on">Turn on later</string>
-    <string name="earlier_off">Turn off earlier</string>
-    <string name="later_off">Turn off later</string>
+    <string name="fixed_time">every day</string>
+    <string name="change">Change</string>
+    <string name="mode_sunset">At sunset</string>
+    <string name="mode_sunset_offset">Before or after sunset</string>
+    <string name="mode_sunrise">At sunrise</string>
+    <string name="mode_sunrise_offset">Before or after sunrise</string>
+    <string name="mode_fixed">At a fixed time</string>
+    <string name="offset_set">Set</string>
 
     <string name="about">Extra dim covers the whole screen, including the status bar and full-screen video. Screenshots stay at normal brightness.</string>
     <string name="about_link">Source code and help</string>

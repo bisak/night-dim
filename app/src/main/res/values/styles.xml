@@ -112,9 +112,9 @@
         <item name="android:textColor">@color/button_text</item>
     </style>
 
-    <style name="Button.Icon" parent="Button.Tonal">
-        <item name="android:layout_width">48dp</item>
-        <item name="android:layout_height">48dp</item>
-        <item name="android:padding">12dp</item>
+    <style name="Text.Action" parent="Text">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">14sp</item>
     </style>
 </resources>

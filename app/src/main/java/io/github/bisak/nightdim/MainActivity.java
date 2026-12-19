@@ -2,6 +2,9 @@ package io.github.bisak.nightdim;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.TimePickerDialog;
 import android.app.StatusBarManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
@@ -27,10 +30,12 @@ import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.NumberPicker;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -44,7 +49,44 @@ public class MainActivity extends Activity {
     private static final long POLL_MS = 1000;
     private static final long COPIED_MS = 2000;
 
+    private static final int DEFAULT_ON_MIN = 22 * 60;
+    private static final int DEFAULT_OFF_MIN = 7 * 60;
+
     private enum Phase { INTRO, RUNNING, ASK, NO_EFFECT }
+
+    private static final class Side {
+        final boolean on;
+        final String timeKey;
+        final String offsetKey;
+        final int defaultTime;
+        final int title;
+        final int at;
+        final int before;
+        final int after;
+        final int modeAt;
+        final int modeOffset;
+
+        Side(boolean on, String timeKey, String offsetKey, int defaultTime, int title, int at, int before,
+                int after, int modeAt, int modeOffset) {
+            this.on = on;
+            this.timeKey = timeKey;
+            this.offsetKey = offsetKey;
+            this.defaultTime = defaultTime;
+            this.title = title;
+            this.at = at;
+            this.before = before;
+            this.after = after;
+            this.modeAt = modeAt;
+            this.modeOffset = modeOffset;
+        }
+    }
+
+    private static final Side ON_SIDE = new Side(true, Prefs.ON_TIME, Prefs.SUNSET_OFFSET, DEFAULT_ON_MIN,
+            R.string.on_title, R.string.at_sunset, R.string.before_sunset, R.string.after_sunset,
+            R.string.mode_sunset, R.string.mode_sunset_offset);
+    private static final Side OFF_SIDE = new Side(false, Prefs.OFF_TIME, Prefs.SUNRISE_OFFSET, DEFAULT_OFF_MIN,
+            R.string.off_title, R.string.at_sunrise, R.string.before_sunrise, R.string.after_sunrise,
+            R.string.mode_sunrise, R.string.mode_sunrise_offset);
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final SharedPreferences.OnSharedPreferenceChangeListener watcher = (p, key) -> render();
@@ -57,6 +99,7 @@ public class MainActivity extends Activity {
     private boolean rendering;
     private int pending;
     private int placeError;
+    private Dialog dialog;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -98,10 +141,8 @@ public class MainActivity extends Activity {
         });
         click(R.id.place_locate, v -> locate());
         click(R.id.place_edit, v -> onPlaceEdit());
-        click(R.id.on_earlier, v -> shift(Prefs.SUNSET_OFFSET, -OFFSET_STEP_MIN));
-        click(R.id.on_later, v -> shift(Prefs.SUNSET_OFFSET, OFFSET_STEP_MIN));
-        click(R.id.off_earlier, v -> shift(Prefs.SUNRISE_OFFSET, -OFFSET_STEP_MIN));
-        click(R.id.off_later, v -> shift(Prefs.SUNRISE_OFFSET, OFFSET_STEP_MIN));
+        click(R.id.on_row, v -> chooseMode(ON_SIDE));
+        click(R.id.off_row, v -> chooseMode(OFF_SIDE));
         this.<SeekBar>findViewById(R.id.level).setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
@@ -142,6 +183,12 @@ public class MainActivity extends Activity {
         super.onPause();
         prefs.unregisterOnSharedPreferenceChangeListener(watcher);
         main.removeCallbacks(poll);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (dialog != null) dialog.dismiss();
+        super.onDestroy();
     }
 
     @Override
@@ -228,12 +275,13 @@ public class MainActivity extends Activity {
         boolean on = Dim.isOn(this);
         boolean auto = Prefs.auto(this);
         boolean hasPlace = Prefs.hasPlace(this);
+        boolean needsPlace = Prefs.needsPlace(this);
         float lat = prefs.getFloat(Prefs.LAT, 0);
         float lon = prefs.getFloat(Prefs.LON, 0);
 
         check(R.id.dim, on);
         findViewById(R.id.hero).setActivated(on);
-        text(R.id.status, status(on, auto, hasPlace));
+        text(R.id.status, status(on, auto, hasPlace || !needsPlace));
 
         show(R.id.notice_battery, auto
                 && !getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()));
@@ -248,6 +296,7 @@ public class MainActivity extends Activity {
 
         check(R.id.auto, auto);
         show(R.id.schedule_details, auto);
+        show(R.id.place_block, needsPlace);
         text(R.id.place_value, hasPlace
                 ? getString(R.string.place_value, Math.abs(lat), getString(lat < 0 ? R.string.south : R.string.north),
                         Math.abs(lon), getString(lon < 0 ? R.string.west : R.string.east))
@@ -259,39 +308,91 @@ public class MainActivity extends Activity {
         findViewById(R.id.place_locate).setEnabled(!locating);
         text(R.id.place_edit, getString(editing ? R.string.place_save : R.string.place_edit));
 
-        int sunset = prefs.getInt(Prefs.SUNSET_OFFSET, 0);
-        int sunrise = prefs.getInt(Prefs.SUNRISE_OFFSET, 0);
-        text(R.id.on_value, offset(hasPlace ? Schedule.upcoming(this, true) : 0, sunset,
-                R.string.at_sunset, R.string.before_sunset, R.string.after_sunset));
-        text(R.id.off_value, offset(hasPlace ? Schedule.upcoming(this, false) : 0, sunrise,
-                R.string.at_sunrise, R.string.before_sunrise, R.string.after_sunrise));
-        findViewById(R.id.on_earlier).setEnabled(sunset > -Prefs.MAX_OFFSET_MIN);
-        findViewById(R.id.on_later).setEnabled(sunset < Prefs.MAX_OFFSET_MIN);
-        findViewById(R.id.off_earlier).setEnabled(sunrise > -Prefs.MAX_OFFSET_MIN);
-        findViewById(R.id.off_later).setEnabled(sunrise < Prefs.MAX_OFFSET_MIN);
+        text(R.id.on_value, describe(ON_SIDE, hasPlace));
+        text(R.id.off_value, describe(OFF_SIDE, hasPlace));
     }
 
-    private String status(boolean on, boolean auto, boolean hasPlace) {
+    private String status(boolean on, boolean auto, boolean placed) {
         if (!auto) return getString(R.string.status_manual);
-        if (!hasPlace) return getString(R.string.status_no_place);
+        if (!placed) return getString(R.string.status_no_place);
         long next = Schedule.upcoming(this, !on);
         if (next == 0) return getString(R.string.status_no_sun);
         return getString(on ? R.string.status_on_until : R.string.status_off_until, time(next));
     }
 
-    private String offset(long eventAt, int minutes, int at, int before, int after) {
-        String relative = minutes == 0 ? getString(at) : getString(minutes < 0 ? before : after, Math.abs(minutes));
-        if (eventAt == 0) return relative;
-        return getString(R.string.time_and_offset, time(eventAt), relative);
+    private String describe(Side side, boolean hasPlace) {
+        int fixed = prefs.getInt(side.timeKey, Timeline.NO_TIME);
+        if (fixed != Timeline.NO_TIME) {
+            return getString(R.string.time_and_offset, time(clock(fixed).getTimeInMillis()),
+                    getString(R.string.fixed_time));
+        }
+        String relative = relative(side, prefs.getInt(side.offsetKey, 0));
+        long next = hasPlace ? Schedule.upcoming(this, side.on) : 0;
+        return next == 0 ? relative : getString(R.string.time_and_offset, time(next), relative);
+    }
+
+    private String relative(Side side, int minutes) {
+        if (minutes == 0) return getString(side.at);
+        return getString(minutes < 0 ? side.before : side.after, Math.abs(minutes));
     }
 
     private String time(long at) {
         return DateFormat.getTimeFormat(this).format(new Date(at));
     }
 
-    private void shift(String key, int minutes) {
-        int value = Prefs.clamp(prefs.getInt(key, 0) + minutes, -Prefs.MAX_OFFSET_MIN, Prefs.MAX_OFFSET_MIN);
-        prefs.edit().putInt(key, value).commit();
+    private static Calendar clock(int minuteOfDay) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.HOUR_OF_DAY, minuteOfDay / 60);
+        calendar.set(Calendar.MINUTE, minuteOfDay % 60);
+        return calendar;
+    }
+
+    private void chooseMode(Side side) {
+        CharSequence[] modes = {getString(side.modeAt), getString(side.modeOffset), getString(R.string.mode_fixed)};
+        present(new AlertDialog.Builder(this).setTitle(side.title).setItems(modes, (d, which) -> {
+            if (which == 0) {
+                save(prefs.edit().remove(side.timeKey).putInt(side.offsetKey, 0));
+            } else if (which == 1) {
+                chooseOffset(side);
+            } else {
+                chooseTime(side);
+            }
+        }).create());
+    }
+
+    private void chooseOffset(Side side) {
+        int steps = Prefs.MAX_OFFSET_MIN / OFFSET_STEP_MIN;
+        String[] labels = new String[2 * steps + 1];
+        for (int i = 0; i < labels.length; i++) labels[i] = relative(side, (i - steps) * OFFSET_STEP_MIN);
+        NumberPicker picker = new NumberPicker(this);
+        picker.setMinValue(0);
+        picker.setMaxValue(labels.length - 1);
+        picker.setDisplayedValues(labels);
+        picker.setWrapSelectorWheel(false);
+        picker.setDescendantFocusability(NumberPicker.FOCUS_BLOCK_DESCENDANTS);
+        picker.setValue(steps + Math.round(prefs.getInt(side.offsetKey, 0) / (float) OFFSET_STEP_MIN));
+        present(new AlertDialog.Builder(this).setTitle(side.title).setView(picker)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.offset_set, (d, which) -> save(prefs.edit().remove(side.timeKey)
+                        .putInt(side.offsetKey, (picker.getValue() - steps) * OFFSET_STEP_MIN)))
+                .create());
+    }
+
+    private void chooseTime(Side side) {
+        int current = prefs.getInt(side.timeKey, side.defaultTime);
+        present(new TimePickerDialog(this,
+                (view, hour, minute) -> save(prefs.edit().putInt(side.timeKey, hour * 60 + minute)),
+                current / 60, current % 60, DateFormat.is24HourFormat(this)));
+    }
+
+    private void present(Dialog next) {
+        if (dialog != null) dialog.dismiss();
+        dialog = next;
+        dialog.show();
+    }
+
+    private void save(SharedPreferences.Editor edit) {
+        edit.commit();
         reschedule();
     }
 

@@ -266,78 +266,20 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <TextView
-                        style="@style/Text.Label"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/place_title" />
-
-                    <TextView
-                        android:id="@+id/place_value"
-                        style="@style/Text.Support"
-                        android:layout_marginTop="2dp" />
-
                     <LinearLayout
-                        android:id="@+id/place_form"
+                        android:id="@+id/on_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="horizontal"
-                        android:visibility="gone">
-
-                        <EditText
-                            android:id="@+id/latitude"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:hint="@string/place_latitude"
-                            android:importantForAutofill="no"
-                            android:inputType="numberDecimal|numberSigned"
-                            android:selectAllOnFocus="true"
-                            android:minHeight="48dp"
-                            android:textSize="16sp" />
-
-                        <EditText
-                            android:id="@+id/longitude"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:hint="@string/place_longitude"
-                            android:imeOptions="actionDone"
-                            android:importantForAutofill="no"
-                            android:inputType="numberDecimal|numberSigned"
-                            android:selectAllOnFocus="true"
-                            android:minHeight="48dp"
-                            android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/place_error"
-                        style="@style/Text.Support"
-                        android:layout_marginTop="8dp"
-                        android:accessibilityLiveRegion="polite"
-                        android:textColor="@color/error"
-                        android:visibility="gone" />
-
-                    <Button
-                        android:id="@+id/place_locate"
-                        style="@style/Button.Tonal"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/place_locate" />
-
-                    <Button
-                        android:id="@+id/place_edit"
-                        style="@style/Button.Text"
                         android:layout_marginStart="-12dp"
-                        android:layout_marginTop="4dp"
-                        android:text="@string/place_edit" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="-12dp"
+                        android:background="@drawable/bg_row"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -355,27 +297,27 @@
                                 android:layout_marginTop="2dp" />
                         </LinearLayout>
 
-                        <ImageButton
-                            android:id="@+id/on_earlier"
-                            style="@style/Button.Icon"
+                        <TextView
+                            style="@style/Text.Action"
+                            android:layout_width="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:contentDescription="@string/earlier_on"
-                            android:src="@drawable/ic_minus" />
-
-                        <ImageButton
-                            android:id="@+id/on_later"
-                            style="@style/Button.Icon"
-                            android:layout_marginStart="8dp"
-                            android:contentDescription="@string/later_on"
-                            android:src="@drawable/ic_plus" />
+                            android:text="@string/change" />
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/off_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginStart="-12dp"
+                        android:layout_marginEnd="-12dp"
+                        android:background="@drawable/bg_row"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -393,19 +335,86 @@
                                 android:layout_marginTop="2dp" />
                         </LinearLayout>
 
-                        <ImageButton
-                            android:id="@+id/off_earlier"
-                            style="@style/Button.Icon"
+                        <TextView
+                            style="@style/Text.Action"
+                            android:layout_width="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:contentDescription="@string/earlier_off"
-                            android:src="@drawable/ic_minus" />
+                            android:text="@string/change" />
+                    </LinearLayout>
 
-                        <ImageButton
-                            android:id="@+id/off_later"
-                            style="@style/Button.Icon"
-                            android:layout_marginStart="8dp"
-                            android:contentDescription="@string/later_off"
-                            android:src="@drawable/ic_plus" />
+                    <LinearLayout
+                        android:id="@+id/place_block"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Label"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/place_title" />
+    
+                        <TextView
+                            android:id="@+id/place_value"
+                            style="@style/Text.Support"
+                            android:layout_marginTop="2dp" />
+    
+                        <LinearLayout
+                            android:id="@+id/place_form"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+    
+                            <EditText
+                                android:id="@+id/latitude"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:hint="@string/place_latitude"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal|numberSigned"
+                                android:selectAllOnFocus="true"
+                                android:minHeight="48dp"
+                                android:textSize="16sp" />
+    
+                            <EditText
+                                android:id="@+id/longitude"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:hint="@string/place_longitude"
+                                android:imeOptions="actionDone"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal|numberSigned"
+                                android:selectAllOnFocus="true"
+                                android:minHeight="48dp"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+    
+                        <TextView
+                            android:id="@+id/place_error"
+                            style="@style/Text.Support"
+                            android:layout_marginTop="8dp"
+                            android:accessibilityLiveRegion="polite"
+                            android:textColor="@color/error"
+                            android:visibility="gone" />
+    
+                        <Button
+                            android:id="@+id/place_locate"
+                            style="@style/Button.Tonal"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/place_locate" />
+    
+                        <Button
+                            android:id="@+id/place_edit"
+                            style="@style/Button.Text"
+                            android:layout_marginStart="-12dp"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/place_edit" />
+    
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
